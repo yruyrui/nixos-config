@@ -47,9 +47,9 @@
 (define-key global-map (kbd "<f5>") #'modus-themes-toggle)
 
 ;; LSP
-
-(leaf cmake-mode :ensure t)
-(leaf nix-mode :ensure t)
+(use-package cmake-mode :ensure t)
+(use-package nix-mode :ensure t)
+(use-package yaml-mode :ensure t)
 
 (leaf eglot
   :ensure t
@@ -63,7 +63,8 @@
   (nix-mode . eglot-ensure)
   (python-mode . eglot-ensure)
   (sh-mode . eglot-ensure)
-  (typescript-mode . eglot-ensure))
+  (typescript-mode . eglot-ensure)
+  (yaml-mode . eglot-ensure))
 
 
 (leaf company
@@ -102,6 +103,23 @@
   :config
   (add-to-list 'company-backends 'company-c-headers))
 
+(use-package smartparens
+  :ensure t
+  :hook (prog-mode . smartparens-strict-mode)
+  :config
+  ;; load default config
+  (require 'smartparens-config))
+
+
+(use-package rainbow-delimiters
+  :ensure t
+  :hook (prog-mode . rainbow-delimiters-mode))
+
+;; Org Mode
+(leaf org
+  :mode ("\\.org$'" . org-mode)
+  :custom
+  (org-startup-folded . 'fold))
 
 (provide 'init)
 

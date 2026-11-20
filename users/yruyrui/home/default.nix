@@ -15,6 +15,7 @@
 {
 
   imports = [
+    inputs.hermes-agent.homeManagerModules.default
     inputs.nixvim.homeModules.nixvim
     ./vim
   ];
@@ -37,6 +38,8 @@
         "noctalia/config.toml"
       ];
 
+  fonts.fontconfig.enable = true;
+  
   home.packages =
     with pkgs;
     [
@@ -53,8 +56,12 @@
       tmux
       tree
       valgrind
+      viu
       watch
+      yaml-language-server
       zellij
+
+      nerd-fonts.fira-code
     ]
     ++ (with inputs; [
       ghostty.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -65,6 +72,16 @@
       opencode2
       openresearch
     ]);
+
+  services.hermes-agent = {
+    enable = true;
+    gateway.enable = true;
+  };
+
+  programs.hermes-agent = {
+    enable = true;
+    desktop.enable = true;
+  };
 
   programs.firefox = {
     enable = true;
@@ -78,6 +95,10 @@
         };
       }
     ];
+  };
+
+  programs.fuzzel = {
+    enable = true;
   };
   
   home.stateVersion = "26.05";
