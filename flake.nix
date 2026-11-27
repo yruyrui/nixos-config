@@ -56,6 +56,10 @@
       inherit overlays nixpkgs inputs;
     };
   in {
+    nixosConfigurations.thinkpad = mkSystem "thinkpad" {
+      system = "x86_64-linux";
+      user = "yruyrui";
+    };
     nixosConfigurations.mac-mini = mkSystem "mac-mini" {
       system = "aarch64-linux";
       user = "yruyrui";

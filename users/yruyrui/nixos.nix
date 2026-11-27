@@ -7,6 +7,7 @@
   lib,
   pkgs,
   inputs,
+  hostname,
   ...
 }:
 
@@ -26,7 +27,7 @@
   # hardware.asahi.peripheralFirmwareDirectory = ../../machines/mac-mini/firmware;
   hardware.bluetooth.enable = true;
 
-  networking.hostName = "mac-mini"; # Define your hostname.
+  networking.hostName = hostname; # Define your hostname.
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;

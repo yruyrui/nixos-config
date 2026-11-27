@@ -2,7 +2,7 @@
 # particular architecture.
 { nixpkgs, overlays, inputs  }:
 
-name:
+hostname:
 {
   system,
   user,
@@ -11,7 +11,7 @@ name:
 let
   
   # The config files for this system.
-  machineConfig = ../machines/${name};
+  machineConfig = ../machines/${hostname};
   userOSConfig = ../users/${user}/nixos.nix;
   userHMConfig = ../users/${user}/home;
 
@@ -22,7 +22,7 @@ let
 in systemFunc rec {
   inherit system;
 
-  specialArgs = { inherit inputs; };
+  specialArgs = { inherit inputs hostname; };
   modules = [
     # Apply our overlays. Overlays are keyed by system type so we have
     # to go through and apply our system type. We do this first so
@@ -42,7 +42,7 @@ in systemFunc rec {
       home-manager.extraSpecialArgs = { inherit inputs; };
       home-manager.users.${user} = import userHMConfig {
         inputs = inputs;
-        currentSystemName = name;
+        currentSystemName = hostname;
       };
       home-manager.backupFileExtension = "backup";
     }
@@ -52,7 +52,7 @@ in systemFunc rec {
     {
       config._module.args = {
         currentSystem = system;
-        currentSystemName = name;
+        currentSystemName = hostname;
         currentSystemUser = user;
         inputs = inputs;
       };
