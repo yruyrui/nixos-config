@@ -23,7 +23,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  hardware.asahi.peripheralFirmwareDirectory = ../../machines/mac-mini/firmware;
+  # hardware.asahi.peripheralFirmwareDirectory = ../../machines/mac-mini/firmware;
   hardware.bluetooth.enable = true;
 
   networking.hostName = "mac-mini"; # Define your hostname.
@@ -204,6 +204,6 @@
   #
   # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
   # aor more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.11"; # Did you read the comment?
+  # system.stateVersion = "26.11"; # Did you read the comment?
 
 }
