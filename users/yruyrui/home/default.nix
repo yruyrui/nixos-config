@@ -1,5 +1,4 @@
 {
-  isWSL,
   inputs,
   currentSystemName,
   ...

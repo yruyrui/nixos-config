@@ -6,25 +6,17 @@ name:
 {
   system,
   user,
-  darwin ? false,
-  wsl ? false
 }:
 
 let
-  # True if this is a WSL system.
-  isWSL = wsl;
-
-  # True if Linux, which is a heuristic for not being Darwin.
-  isLinux = !darwin && !isWSL;
-
+  
   # The config files for this system.
   machineConfig = ../machines/${name};
-  userOSConfig = ../users/${user}/${if darwin then "darwin" else "nixos" }.nix;
+  userOSConfig = ../users/${user}/nixos.nix;
   userHMConfig = ../users/${user}/home;
 
-  # NixOS vs nix-darwin functionst
-  systemFunc = if darwin then inputs.darwin.lib.darwinSystem else nixpkgs.lib.nixosSystem;
-  home-manager = if darwin then inputs.home-manager.darwinModules else inputs.home-manager.nixosModules;
+  systemFunc = nixpkgs.lib.nixosSystem;
+  home-manager = inputs.home-manager.nixosModules;
 
   inherit (nixpkgs.lib) optionals;
 in systemFunc rec {
@@ -41,36 +33,6 @@ in systemFunc rec {
     { nixpkgs.config.allowUnfree = true; }
 
     inputs.nur.modules.nixos.default
-  ] ++ optionals isWSL [
-    inputs.nixos-wsl.nixosModules.wsl
-  ] ++ optionals isLinux [] ++ optionals darwin [
-    # An existing Linux builder is needed to initially bootstrap
-    # `nix-rosetta-builder`. After the first `darwin-rebuild switch`,
-    # `nix-rosetta-builder` can rebuild itself.
-    inputs.nix-rosetta-builder.darwinModules.default
-    {
-      # see available options in module.nix's `options.nix-rosetta-builder`
-      nix-rosetta-builder.onDemand = true;
-
-      # The cache.nixos.org substitute for openapv 0.2.1.2 has a NAR hash
-      # mismatch. Force this one package to build from source in the builder
-      # image instead of making every Linux dependency skip the cache.
-      # Try to remove this whenever we update nixpkgs.
-      nix-rosetta-builder.potentiallyInsecureExtraNixosModule = {
-        nixpkgs.overlays = [
-          (_final: prev: {
-            openapv = prev.openapv.overrideAttrs (_old: {
-              allowSubstitutes = false;
-              preferLocalBuild = true;
-            });
-          })
-        ];
-      };
-
-      # `nix-rosetta-builder` depends on `lima`, which is currently
-      # marked insecure in nixpkgs.
-      nixpkgs.config.permittedInsecurePackages = [ "lima-1.2.2" ];
-    }
   ] ++ [
     machineConfig
     userOSConfig
@@ -79,7 +41,6 @@ in systemFunc rec {
       home-manager.useUserPackages = true;
       home-manager.extraSpecialArgs = { inherit inputs; };
       home-manager.users.${user} = import userHMConfig {
-        isWSL = isWSL;
         inputs = inputs;
         currentSystemName = name;
       };
@@ -93,7 +54,6 @@ in systemFunc rec {
         currentSystem = system;
         currentSystemName = name;
         currentSystemUser = user;
-        isWSL = isWSL;
         inputs = inputs;
       };
     }

@@ -61,14 +61,4 @@
       user = "yruyrui";
     };
   };
-  # {
-  #   nixosConfigurations.mac-mini = nixpkgs.lib.nixosSystem {
-  #     specialArgs = {inherit inputs;};
-  #     modules = [
-  #       ./configuration.nix
-  #       inputs.hjem.nixosModules.default
-  #       ./home.nix
-  #     ];
-  #   };
-  # };
 }
