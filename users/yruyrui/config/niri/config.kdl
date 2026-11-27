@@ -15,7 +15,7 @@ input {
             // For example:
             // layout "us,ru"
             // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
-
+            options "ctrl:nocaps"
             // If this section is empty, niri will fetch xkb settings
             // from org.freedesktop.locale1. You can control these using
             // localectl set-x11-keymap.
@@ -108,6 +108,14 @@ input {
     // automatically.
     position x=1280 y=0
 }
+
+
+output "eDP-1" {
+  mode "2240x1400@60.001"
+  scale 1
+  transform "normal"
+}
+
 
 output "HDMI-A-1" {
     mode "3840x2160@60.000"
