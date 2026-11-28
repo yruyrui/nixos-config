@@ -62,6 +62,11 @@
 
       nerd-fonts.fira-code
     ]
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
+      discord
+      slack
+      spotify
+    ]
     ++ (with inputs; [
       ghostty.packages.${pkgs.stdenv.hostPlatform.system}.default
       nil.packages.${pkgs.stdenv.hostPlatform.system}.default
