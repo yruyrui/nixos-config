@@ -42,18 +42,24 @@
   home.packages =
     with pkgs;
     [
+      android-tools
+      bat
       btop
       clang-tools
       cmake
       cmake-language-server
       fastfetch
       fd
+      fzf
+      mecab
       nix-diff
       perf
       python3
       ripgrep
+      sentencepiece
       tmux
       tree
+      uv
       valgrind
       viu
       watch

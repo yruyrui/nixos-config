@@ -102,23 +102,20 @@
     ]; # Enable ‘sudo’ for the user.
     shell = pkgs.fish;
     packages = with pkgs; [
-      android-tools
-      bat
       clang
       cmake
-      fd
-      fzf
       gcc
+      gdb
       gnome-keyring
       gnumake
+      lldb
+      llvm
       mako
       miktex
       openssl
       polkit
       ripgrep
-      sioyek
       unzip
-      uv
       watch
       wl-clipboard
       xdg-desktop-portal-gnome
