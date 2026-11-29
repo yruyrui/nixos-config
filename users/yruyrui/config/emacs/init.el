@@ -105,7 +105,7 @@
 
 (use-package smartparens
   :ensure t
-  :hook (prog-mode . smartparens-strict-mode)
+  ;; :hook (prog-mode . smartparens-strict-mode)
   :config
   ;; load default config
   (require 'smartparens-config))
