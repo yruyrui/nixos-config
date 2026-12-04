@@ -46,6 +46,7 @@
       bat
       btop
       clang-tools
+      claude-code
       cmake
       cmake-language-server
       fastfetch
@@ -55,6 +56,7 @@
       nix-diff
       perf
       python3
+      rakudo
       ripgrep
       sentencepiece
       tmux
