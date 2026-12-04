@@ -59,7 +59,6 @@
       rakudo
       ripgrep
       sentencepiece
-      tmux
       tree
       uv
       valgrind
@@ -107,6 +106,18 @@
         };
       }
     ];
+  };
+
+  programs.tmux = {
+    enable = true;
+    extraConfig = ''
+      bind h select-pane -L
+      bind j select-pane -D
+      bind k select-pane -U
+      bind l select-pane -R
+    '';
+    prefix = "C-t";
+    terminal = "screen-256color";
   };
 
   programs.fuzzel = {
