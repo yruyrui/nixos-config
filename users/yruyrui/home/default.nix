@@ -88,19 +88,13 @@
       opencode2
     ]);
 
-  age = {
-    # secrets.hermes-env.file = ./secrets/hermes-env.age;
-  };
-
   services.hermes-agent = {
     enable = true;
-    # environmentFiles = [ config.age.secrets.hermes-env.path ];
     gateway.enable = true;
   };
 
   programs.hermes-agent = {
     enable = true;
-    desktop.enable = true;
   };
 
   programs.firefox = {
