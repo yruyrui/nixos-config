@@ -14,6 +14,7 @@
 {
 
   imports = [
+    inputs.agenix.homeManagerModules.default
     inputs.hermes-agent.homeManagerModules.default
     inputs.nixvim.homeModules.nixvim
     ./vim
@@ -21,6 +22,9 @@
 
   home.username = "yruyrui";
   home.homeDirectory = "/home/yruyrui";
+  home.sessionVariables = {
+    # EDITOR = "emacs";
+  };
 
   xdg.enable = true;
 
@@ -67,6 +71,7 @@
       yaml-language-server
       zellij
 
+      moralerspace
       nerd-fonts.fira-code
     ]
     ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
@@ -75,17 +80,21 @@
       spotify
     ]
     ++ (with inputs; [
+      agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
       ghostty.packages.${pkgs.stdenv.hostPlatform.system}.default
       nil.packages.${pkgs.stdenv.hostPlatform.system}.default
     ])
     ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
-      opencode
       opencode2
-      openresearch
     ]);
+
+  age = {
+    # secrets.hermes-env.file = ./secrets/hermes-env.age;
+  };
 
   services.hermes-agent = {
     enable = true;
+    # environmentFiles = [ config.age.secrets.hermes-env.path ];
     gateway.enable = true;
   };
 
