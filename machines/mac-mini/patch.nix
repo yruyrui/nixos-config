@@ -1,6 +1,13 @@
 {lib, ...}:
 
 {
+  boot.kernelPatches = [
+    {
+      name = "tools-linux-types-u128";
+      patch = ./patches/tools-linux-types-u128.patch;
+    }
+  ];
+
   nixpkgs.overlays = [
         (lib.mkAfter (
           final: prev: {
